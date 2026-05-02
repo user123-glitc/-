@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لملاك ✨</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #d4af37;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .card {
+            padding: 30px;
+            border: 1px solid #d4af37;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            background: rgba(10, 10, 10, 0.9);
+            transition: all 0.5s ease;
+        }
+
+        h2 { font-size: 1.8rem; margin-bottom: 30px; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 10px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border-radius: 8px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-yes { background-color: #d4af37; color: #000; font-weight: bold; }
+        .btn-yes:hover { transform: scale(1.1); background-color: #fff; }
+
+        .btn-no { background-color: #333; color: #fff; }
+        /* حركة ذكية: زر "لا" يهرب عندما تحاول الضغط عليه! */
+        .btn-no:hover { transform: translate(50px, -50px); background-color: #ff4d4d; }
+
+        .hidden { display: none; }
+
+        .final-animation {
+            animation: fadeIn 2s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rose { position: absolute; font-size: 25px; animation: fall linear forwards; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="card">
+        <h2>هل تقبلين الهدية يا ملاك؟ ✨</h2>
+        <div class="btn-container">
+            <button class="btn-yes" onclick="showStep2()">نعم</button>
+            <button id="noBtn" class="btn-no" onmouseover="moveNo()">لا</button>
+        </div>
+    </div>
+
+    <div id="step2" class="card hidden">
+        <h2 id="typing-gift"></h2>
+        <div id="final-wish" class="hidden final-animation">
+            <h1 style="color: #ff4d4d; font-size: 2.5rem;">BOOM! 💥</h1>
+            <p style="font-size: 1.5rem; color: #fff;">كل عام وأنتِ بخير يا قصيرتي ❤️</p>
+            <div style="font-size: 3rem;">🌹🌹🌹</div>
+        </div>
+    </div>
+
+    <script>
+        // دالة لتحريك زر "لا" بشكل عشوائي ليكون من الصعب الضغط عليه
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function showStep2() {
+            document.getElementById('step1').classList.add('hidden');
+            const step2 = document.getElementById('step2');
+            step2.classList.remove('hidden');
+            
+            const text = "هل تعلمين أنني أحبك؟ هذه هي هديتك..";
+            let i = 0;
+            const typingElement = document.getElementById('typing-gift');
+
+            function typeWriter() {
+                if (i < text.length) {
+                    typingElement.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 100);
+                } else {
+                    setTimeout(() => {
+                        document.getElementById('final-wish').classList.remove('hidden');
+                        startRoses();
+                    }, 1000);
+                }
+            }
+            typeWriter();
+        }
+
+        function startRoses() {
+            setInterval(() => {
+                const rose = document.createElement('div');
+                rose.classList.add('rose');
+                rose.innerHTML = '🌹';
+                rose.style.left = Math.random() * 100 + 'vw';
+                rose.style.top = '-50px';
+                rose.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                document.body.appendChild(rose);
+                setTimeout(() => rose.remove(), 5000);
+            }, 200);
+        }
+    </script>
+</body>
+</html>
